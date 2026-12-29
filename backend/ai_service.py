@@ -18,9 +18,19 @@ class AIService:
             api_key: Zhipu AI API key
             model: Model name (default: glm-4-flash for GLM-4.6)
         """
-        self.client = ZhipuAI(api_key=api_key)
+        self.api_key = api_key
+        self._client: Optional[ZhipuAI] = None
         self.model = model
         self.timeout = 10  # 10 seconds timeout
+
+    @property
+    def client(self) -> ZhipuAI:
+        """Create the client on first use, so the API can start without a key."""
+        if not self.api_key:
+            raise RuntimeError("ZHIPU_API_KEY is not set")
+        if self._client is None:
+            self._client = ZhipuAI(api_key=self.api_key)
+        return self._client
     
     def parse_user_config(self, user_input: str) -> Dict:
         """

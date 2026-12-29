@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from models import (
@@ -31,9 +33,8 @@ default_config = RuleConfig()
 rule_engine = RuleEngine(default_config)
 stock_predictor = StockPredictor(use_mock_data=False)
 
-# Initialize AI Service with Zhipu AI
-AI_API_KEY = "REMOVED_ZHIPU_API_KEY"
-ai_service = AIService(api_key=AI_API_KEY)
+# Initialize AI Service with Zhipu AI. Without a key, AI endpoints return their fallback results.
+ai_service = AIService(api_key=os.getenv("ZHIPU_API_KEY", ""))
 
 
 @app.get("/")

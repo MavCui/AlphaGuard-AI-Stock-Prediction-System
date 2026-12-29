@@ -44,6 +44,7 @@ flowchart LR
 git clone https://github.com/MavCui/AlphaGuard-AI-Stock-Prediction-System.git
 cd AlphaGuard-AI-Stock-Prediction-System/backend
 pip install -r requirements.txt
+export ZHIPU_API_KEY=your_key   # 可选，启用 AI 功能
 uvicorn app:app --reload --port 8000
 ```
 

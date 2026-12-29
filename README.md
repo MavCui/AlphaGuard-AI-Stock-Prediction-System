@@ -44,6 +44,7 @@ The rules live in [`rule_engine.py`](backend/rule_engine.py), with [tests](backe
 git clone https://github.com/MavCui/AlphaGuard-AI-Stock-Prediction-System.git
 cd AlphaGuard-AI-Stock-Prediction-System/backend
 pip install -r requirements.txt
+export ZHIPU_API_KEY=your_key   # optional, enables the AI features
 uvicorn app:app --reload --port 8000
 ```
 
