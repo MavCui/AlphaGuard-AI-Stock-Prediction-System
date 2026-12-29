@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="AlphaGuard: a sluice gate holding back the sea" width="100%">
+</p>
+
 # AlphaGuard
 
 **Describe a trading rule in plain language. A deterministic engine decides whether each trade is allowed.**

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover-zh.webp" alt="AlphaGuard：挡住海浪的水闸" width="100%">
+</p>
+
 # AlphaGuard
 
 **用一句话描述交易规则，由确定性引擎判断每笔交易能否执行。**
