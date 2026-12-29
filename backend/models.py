@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Dict, Optional, List
+from typing import Any, Dict, Optional, List
 from enum import Enum
 
 
@@ -71,7 +71,7 @@ class AIConfigRequest(BaseModel):
 
 class AIConfigResponse(BaseModel):
     """Parsed configuration output"""
-    config: Dict[str, Optional[any]] = Field(..., description="Parsed JSON configuration")
+    config: Dict[str, Optional[Any]] = Field(..., description="Parsed JSON configuration")
 
 
 class SentimentRequest(BaseModel):
